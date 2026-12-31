@@ -481,7 +481,8 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
                 focusVolume = VOLUME_DUCK;
                 applyVolume();
             } else {
-                mediaPlayer.setVolume(VOLUME_NORMAL, VOLUME_NORMAL);
+                focusVolume = VOLUME_NORMAL;
+                applyVolume();
             }
 
             // If we were playing when we lost focus, we need to resume playing.
