@@ -5,8 +5,6 @@ import android.os.Environment;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
-
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.model.Music;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -31,7 +29,7 @@ public final class FolderBrowserDialog {
         for (Music music : library) {
             if (music.absolutePath == null || music.absolutePath.isEmpty()) continue;
             File parent = new File(music.absolutePath).getParentFile();
-            if (parent != null && parent.isDirectory()) directories.add(parent.getAbsolutePath());
+            if (parent != null) directories.add(parent.getAbsolutePath());
         }
 
         if (directories.isEmpty()) {
@@ -68,7 +66,7 @@ public final class FolderBrowserDialog {
             String parent = new File(music.absolutePath).getParent();
             if (parent != null && (parent.equals(path) || parent.startsWith(prefix))) songs.add(music);
         }
-        Collections.sort(songs, Comparator.comparing(m -> m.title, String.CASE_INSENSITIVE_ORDER));
+        Collections.sort(songs, Comparator.comparing((Music m) -> m.title, String.CASE_INSENSITIVE_ORDER));
 
         if (songs.isEmpty()) return;
         StringBuilder listing = new StringBuilder();
