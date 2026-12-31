@@ -16,6 +16,7 @@ import com.atul.musicplayer.MPConstants;
 import com.atul.musicplayer.MPPreferences;
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.adapter.SongsAdapter;
+import com.atul.musicplayer.activities.FolderBrowserDialog;
 import com.atul.musicplayer.helper.ListHelper;
 import com.atul.musicplayer.helper.SortMenuHelper;
 import com.atul.musicplayer.listener.MusicSelectListener;
@@ -87,6 +88,10 @@ public class SongsFragment extends Fragment implements SearchView.OnQueryTextLis
     private void setUpOptions() {
         SortMenuHelper.setSortOrder(toolbar.getMenu(), getSortOrder());
         toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.folder_browser) {
+                FolderBrowserDialog.show(requireContext(), unChangedList, songs -> listener.playQueue(songs, false));
+                return true;
+            }
             if (item.getItemId() == R.id.search) {
                 searchView = (SearchView) item.getActionView();
                 setUpSearchView();
