@@ -59,6 +59,8 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     private final MutableLiveData<Integer> progressPercent = new MutableLiveData<>();
     private final Observer<Integer> progressObserver;
     private MediaPlayer mediaPlayer;
+    private float userVolume = 1f;
+    private float focusVolume = 1f;
     private NotificationReceiver notificationReceiver;
     // the player only accepts start/pause/seek/getDuration once it is prepared
     private boolean prepared;
@@ -109,6 +111,7 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
         this.context = playerService.getApplicationContext();
         this.playerQueue = PlayerQueue.getInstance();
         this.audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+        this.userVolume = context.getSharedPreferences("player_settings", Context.MODE_PRIVATE).getInt("volume_percent", 100) / 100f;
 
         progressObserver = percent -> {
             for (PlayerListener playerListener : playerListeners)
@@ -216,6 +219,24 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
 
     public int getDuration() {
         return mediaPlayer != null && prepared ? mediaPlayer.getDuration() : 0;
+    }
+
+    public float getVolume() {
+        return userVolume;
+    }
+
+    public void setVolume(float volume) {
+        userVolume = Math.max(0f, Math.min(1f, volume));
+        context.getSharedPreferences("player_settings", Context.MODE_PRIVATE)
+                .edit().putInt("volume_percent", Math.round(userVolume * 100)).apply();
+        applyVolume();
+    }
+
+    private void applyVolume() {
+        if (mediaPlayer != null) {
+            float output = userVolume * focusVolume;
+            mediaPlayer.setVolume(output, output);
+        }
     }
 
     public PlayerQueue getPlayerQueue() {
@@ -364,7 +385,8 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
         if (currentAudioFocus != AUDIO_FOCUSED) {
             // another app took it since, get it back to not play over that app
             tryToGetAudioFocus();
-            mediaPlayer.setVolume(VOLUME_NORMAL, VOLUME_NORMAL);
+            focusVolume = VOLUME_NORMAL;
+            applyVolume();
         }
 
         mediaPlayer.start();
@@ -456,7 +478,8 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
 
             if (currentAudioFocus == AUDIO_NO_FOCUS_CAN_DUCK) {
                 // We're permitted to play, but only if we 'duck', ie: play softly
-                mediaPlayer.setVolume(VOLUME_DUCK, VOLUME_DUCK);
+                focusVolume = VOLUME_DUCK;
+                applyVolume();
             } else {
                 mediaPlayer.setVolume(VOLUME_NORMAL, VOLUME_NORMAL);
             }
@@ -493,6 +516,7 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
             mediaPlayer.reset();
         } else {
             mediaPlayer = new MediaPlayer();
+            applyVolume();
 
             mediaPlayer.setOnPreparedListener(this);
             mediaPlayer.setOnCompletionListener(this);
