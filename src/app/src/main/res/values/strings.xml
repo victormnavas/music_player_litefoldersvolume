@@ -64,6 +64,11 @@
     <string name="queue_title">QUEUE</string>
     <string name="song_position">Song position</string>
     <string name="no_browser">No app found to open the link</string>
+    <string name="folder_browser_title">Browse folders</string>
+    <string name="folder_browser_empty">No music folders were found.</string>
+    <string name="folder_browser_play">Play folder</string>
+    <string name="folder_browser_song_count">%1$d songs, including subfolders</string>
+    <string name="volume">Volume</string>
 
 
 </resources>
