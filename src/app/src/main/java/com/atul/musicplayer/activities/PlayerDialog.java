@@ -45,6 +45,8 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
     private final TextView totalDuration;
     private final TextView songDetails;
     private final SeekBar songProgress;
+    private final SeekBar volumeControl;
+    private final TextView volumePercent;
 
     private Boolean dragging = false;
 
@@ -67,6 +69,8 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         currentDuration = findViewById(R.id.current_duration);
         totalDuration = findViewById(R.id.total_duration);
         songProgress = findViewById(R.id.song_progress);
+        volumeControl = findViewById(R.id.volume_control);
+        volumePercent = findViewById(R.id.volume_percent);
         songDetails = findViewById(R.id.audio_details);
         musicQueue = findViewById(R.id.music_queue);
         sleepTimer = findViewById(R.id.sleep_timer);
@@ -110,6 +114,10 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
 
     private void setUpListeners() {
         songProgress.setOnSeekBarChangeListener(this);
+        volumeControl.setMax(100);
+        volumeControl.setProgress(Math.round(playerManager.getVolume() * 100));
+        volumePercent.setText(volumeControl.getProgress() + "%");
+        volumeControl.setOnSeekBarChangeListener(this);
         repeatControl.setOnClickListener(this);
         prevControl.setOnClickListener(this);
         playPauseControl.setOnClickListener(this);
@@ -159,18 +167,25 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
 
     @Override
     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        currentDuration.setText(MusicLibraryHelper.formatDurationTimeStyle(percentToPosition(progress)));
+        if (seekBar == volumeControl) {
+            volumePercent.setText(progress + "%");
+            if (fromUser) playerManager.setVolume(progress / 100f);
+        } else {
+            currentDuration.setText(MusicLibraryHelper.formatDurationTimeStyle(percentToPosition(progress)));
+        }
     }
 
     @Override
     public void onStartTrackingTouch(SeekBar seekBar) {
-        dragging = true;
+        if (seekBar == songProgress) dragging = true;
     }
 
     @Override
     public void onStopTrackingTouch(SeekBar seekBar) {
-        playerManager.seekTo(percentToPosition(seekBar.getProgress()));
-        dragging = false;
+        if (seekBar == songProgress) {
+            playerManager.seekTo(percentToPosition(seekBar.getProgress()));
+            dragging = false;
+        }
     }
 
     @Override
