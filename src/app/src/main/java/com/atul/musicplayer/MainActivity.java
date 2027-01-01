@@ -76,8 +76,8 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         boolean amoledMode = MPPreferences.isAmoledMode(this);
-        setTheme(amoledMode ? R.style.BaseTheme_Amoled
-                : ThemeHelper.getTheme(MPPreferences.getTheme(MainActivity.this)));
+        setTheme(ThemeHelper.getTheme(MPPreferences.getTheme(MainActivity.this)));
+        if (amoledMode) getTheme().applyStyle(R.style.ThemeOverlay_Amoled, true);
         AppCompatDelegate.setDefaultNightMode(MPPreferences.getThemeMode(MainActivity.this));
         setContentView(R.layout.activity_main);
         if (amoledMode) {
