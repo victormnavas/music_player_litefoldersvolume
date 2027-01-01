@@ -125,6 +125,15 @@
 
             </LinearLayout>
 
+            <com.google.android.material.chip.Chip
+                android:id="@+id/amoled_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/amoled"
+                app:chipIcon="@drawable/ic_theme_mode_night" />
+
             <LinearLayout
                 android:id="@+id/accent_option"
                 android:layout_width="match_parent"
