@@ -21,6 +21,10 @@
     <color name="grey">#eeeeee</color>
     <color name="blue_grey">#b0bec5</color>
 
+    <color name="neon_green">#1ED760</color>
+    <color name="electric_violet">#A855F7</color>
+    <color name="vivid_cyan">#00E5FF</color>
+
     <color name="windowBackground">#212121</color>
     <color name="widgetsColor">#fafafa</color>
     <color name="systemBarsColor">#313131</color>
