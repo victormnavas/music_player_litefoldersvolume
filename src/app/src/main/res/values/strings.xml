@@ -69,6 +69,10 @@
     <string name="folder_browser_play">Play folder</string>
     <string name="folder_browser_song_count">%1$d songs, including subfolders</string>
     <string name="volume">Volume</string>
+    <string name="folders_title">Folders</string>
+    <string name="folders_empty">No music folders were found.</string>
+    <string name="folder_play">Play folder</string>
+    <string name="folder_view_songs">View songs</string>
 
 
 </resources>
