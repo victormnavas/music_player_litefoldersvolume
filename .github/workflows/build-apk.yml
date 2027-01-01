@@ -18,13 +18,29 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Build debug APK
+      - name: Build optimized release APK
         working-directory: src
-        run: ./gradlew --no-daemon assembleDebug
-      - name: Upload APK
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Sign APK for direct installation
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/temporary-release.jks" \
+            -storepass "temporary-build-password" \
+            -keypass "temporary-build-password" \
+            -alias temporary-release \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Local Build, OU=Development, O=Music Player Lite, C=US"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+            --ks "$RUNNER_TEMP/temporary-release.jks" \
+            --ks-pass pass:temporary-build-password \
+            --key-pass pass:temporary-build-password \
+            --out music-player-lite-folders-volume-release.apk \
+            src/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose music-player-lite-folders-volume-release.apk
+      - name: Upload optimized APK
         uses: actions/upload-artifact@v4
         with:
-          name: music-player-lite-folders-volume
-          path: src/app/build/outputs/apk/debug/app-debug.apk
+          name: music-player-lite-folders-volume-release
+          path: music-player-lite-folders-volume-release.apk
           if-no-files-found: error
           retention-days: 14
