@@ -7,8 +7,8 @@
 **A small, fast music player for the songs on your phone.**<br>
 No ads. No account. Under 2 MB.
 
-[![Release](https://img.shields.io/github/v/release/AP-Atul/music_player_lite?style=flat-square&color=E91E63&label=release)](https://github.com/AP-Atul/music_player_lite/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/AP-Atul/music_player_lite/total?style=flat-square&color=E91E63)](https://github.com/AP-Atul/music_player_lite/releases)
+[![Release](https://img.shields.io/github/v/release/victormnavas/music_player_litefoldersvolume?style=flat-square&color=E91E63&label=fork%20release)](https://github.com/victormnavas/music_player_litefoldersvolume/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/victormnavas/music_player_litefoldersvolume/total?style=flat-square&color=E91E63)](https://github.com/AP-Atul/music_player_lite/releases)
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-E91E63?style=flat-square)
 [![License](https://img.shields.io/github/license/AP-Atul/music_player_lite?style=flat-square&color=E91E63)](LICENSE)
 
@@ -25,6 +25,31 @@ No ads. No account. Under 2 MB.
 or download the APK from the [latest release](https://github.com/AP-Atul/music_player_lite/releases/latest)
 
 </div>
+
+## MEJORAS DEL FORK — VERSIÓN 0.19
+
+<p align="center">
+<img src="docs/images/music-player-lite-update.svg" width="100%" alt="Nuevas mejoras: carpetas, cola interactiva y volumen conservado">
+</p>
+
+- **NUEVA PESTAÑA CARPETAS:** encuentra tus canciones por directorio.
+- **REPRODUCCIÓN RECURSIVA:** reproduce una carpeta completa, incluidas sus subcarpetas.
+- **MENÚ DE ACCIONES:** reproduce, añade a la cola o consulta las canciones de cada carpeta.
+- **COLA INTERACTIVA:** toca una canción para comenzar su reproducción; conserva el reordenamiento y la eliminación.
+- **VOLUMEN CONSERVADO:** se mantiene el control deslizante aprobado, sin cambios.
+- **PESO PRÁCTICAMENTE INTACTO:** la compilación de validación aumentó solo 4.265 bytes (0,22 %) frente a la base anterior. Se conservaron las optimizaciones y no se añadieron bibliotecas externas.
+
+### CAPTURAS REALES DE LA VERSIÓN 0.19
+
+<p align="center">
+<img src="docs/screenshots/01-library-real.png" width="32%" alt="Biblioteca musical">
+<img src="docs/screenshots/02-folders-real.png" width="32%" alt="Nueva pestaña Carpetas">
+<img src="docs/screenshots/03-folder-actions-real.png" width="32%" alt="Acciones de carpeta">
+<img src="docs/screenshots/04-playing-folder-real.png" width="32%" alt="Reproducción de carpeta">
+<img src="docs/screenshots/05-queue-real.png" width="32%" alt="Cola de reproducción">
+<img src="docs/screenshots/06-queue-song-tap-real.png" width="32%" alt="Reproducción al tocar una canción de la cola">
+<img src="docs/screenshots/07-volume-control-real.png" width="32%" alt="Control de volumen">
+</p>
 
 ## Features
 
