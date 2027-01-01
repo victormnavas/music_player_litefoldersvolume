@@ -60,6 +60,13 @@ public class PlayerQueue {
         return currentPosition;
     }
 
+    public boolean setCurrentPosition(int position) {
+        if (isCurrentPositionOutOfBound(position)) return false;
+        currentPosition = position;
+        played.clear();
+        return true;
+    }
+
     public Music getCurrentMusic() {
         if (isCurrentPositionOutOfBound(currentPosition)) return null;
         return currentQueue.get(currentPosition);
