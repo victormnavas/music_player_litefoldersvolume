@@ -16,6 +16,7 @@ import com.atul.musicplayer.activities.queue.QueueItemCallback;
 import com.atul.musicplayer.helper.ThemeHelper;
 import com.atul.musicplayer.model.Music;
 import com.atul.musicplayer.player.PlayerQueue;
+import com.atul.musicplayer.player.PlayerManager;
 
 import java.util.Collections;
 import java.util.List;
@@ -24,13 +25,15 @@ public class QueueAdapter extends RecyclerView.Adapter<QueueAdapter.MyViewHolder
 
     private final List<Music> musicList;
     private final PlayerQueue playerQueue;
+    private final PlayerManager playerManager;
     private final @ColorInt
     int colorInt;
     int defaultTint;
 
-    public QueueAdapter(Context context, List<Music> musics, PlayerQueue playerQueue) {
+    public QueueAdapter(Context context, List<Music> musics, PlayerQueue playerQueue, PlayerManager playerManager) {
         this.musicList = musics;
         this.playerQueue = playerQueue;
+        this.playerManager = playerManager;
 
         colorInt = ThemeHelper.resolveColorAttr(
                 context,
@@ -108,6 +111,13 @@ public class QueueAdapter extends RecyclerView.Adapter<QueueAdapter.MyViewHolder
             super(itemView);
 
             songName = itemView.findViewById(R.id.song_name);
+            itemView.setOnClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION && position < musicList.size()) {
+                    playerManager.playAtPosition(position);
+                    notifyDataSetChanged();
+                }
+            });
             albumName = itemView.findViewById(R.id.song_album);
             drag = itemView.findViewById(R.id.control_drag);
 
