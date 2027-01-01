@@ -8,7 +8,7 @@
 No ads. No account. Under 2 MB.
 
 [![Release](https://img.shields.io/github/v/release/victormnavas/music_player_litefoldersvolume?style=flat-square&color=E91E63&label=fork%20release)](https://github.com/victormnavas/music_player_litefoldersvolume/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/victormnavas/music_player_litefoldersvolume/total?style=flat-square&color=E91E63)](https://github.com/AP-Atul/music_player_lite/releases)
+[![Downloads](https://img.shields.io/github/downloads/victormnavas/music_player_litefoldersvolume/total?style=flat-square&color=E91E63)](https://github.com/victormnavas/music_player_litefoldersvolume/releases)
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-E91E63?style=flat-square)
 [![License](https://img.shields.io/github/license/AP-Atul/music_player_lite?style=flat-square&color=E91E63)](LICENSE)
 
@@ -22,7 +22,7 @@ No ads. No account. Under 2 MB.
 <a href="https://f-droid.org/packages/com.atul.musicplayer/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80"></a>
 <a href="https://apt.izzysoft.de/fdroid/index/apk/com.atul.musicplayer"><img src="assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80"></a>
 
-or download the APK from the [latest release](https://github.com/AP-Atul/music_player_lite/releases/latest)
+or download the APK from the [latest release](https://github.com/victormnavas/music_player_litefoldersvolume/releases/latest)
 
 </div>
 
