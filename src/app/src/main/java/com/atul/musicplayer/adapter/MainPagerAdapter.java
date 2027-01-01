@@ -8,6 +8,7 @@ import androidx.fragment.app.FragmentPagerAdapter;
 
 import com.atul.musicplayer.fragments.AlbumsFragment;
 import com.atul.musicplayer.fragments.ArtistsFragment;
+import com.atul.musicplayer.fragments.FoldersFragment;
 import com.atul.musicplayer.fragments.SettingsFragment;
 import com.atul.musicplayer.fragments.SongsFragment;
 
@@ -27,6 +28,7 @@ public class MainPagerAdapter extends FragmentPagerAdapter {
         fragments.add(SongsFragment.newInstance());
         fragments.add(ArtistsFragment.newInstance());
         fragments.add(AlbumsFragment.newInstance());
+        fragments.add(FoldersFragment.newInstance());
         fragments.add(SettingsFragment.newInstance());
     }
 
