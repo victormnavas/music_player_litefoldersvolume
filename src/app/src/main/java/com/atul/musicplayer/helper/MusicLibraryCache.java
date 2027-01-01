@@ -9,8 +9,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,7 +26,13 @@ public final class MusicLibraryCache {
         File file = new File(context.getFilesDir(), CACHE_FILE);
         if (!file.isFile()) return null;
         try {
-            String json = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            try (FileInputStream input = new FileInputStream(file)) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            }
+            String json = new String(output.toByteArray(), StandardCharsets.UTF_8);
             JSONArray array = new JSONArray(json);
             List<Music> songs = new ArrayList<>(array.length());
             for (int i = 0; i < array.length(); i++) {
@@ -67,9 +75,18 @@ public final class MusicLibraryCache {
                 item.put("albumId", song.albumId);
                 array.put(item);
             }
-            Files.write(temporary.toPath(), array.toString().getBytes(StandardCharsets.UTF_8));
+            try (FileOutputStream output = new FileOutputStream(temporary)) {
+                output.write(array.toString().getBytes(StandardCharsets.UTF_8));
+                output.flush();
+                output.getFD().sync();
+            }
             if (!temporary.renameTo(target)) {
-                Files.copy(temporary.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                try (FileInputStream input = new FileInputStream(temporary);
+                     FileOutputStream output = new FileOutputStream(target)) {
+                    byte[] buffer = new byte[8192];
+                    int count;
+                    while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                }
                 //noinspection ResultOfMethodCallIgnored
                 temporary.delete();
             }
