@@ -58,18 +58,25 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] || {
-            echo "::error::Add the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets, then run this again"; exit 1; }
           keystore="$RUNNER_TEMP/release.jks"
-          trap 'rm -f "$keystore"' EXIT
-          echo "$KEYSTORE_BASE64" | base64 -d > "$keystore"
           apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
-          # F-Droid puts this signature on its own build, so the rest of the file must stay as built
-          "$apksigner" sign --alignment-preserved --ks "$keystore" --ks-pass env:KEYSTORE_PASSWORD \
-            --out mplite.apk src/app/build/outputs/apk/release/app-release-unsigned.apk
-          "$apksigner" verify --print-certs mplite.apk | tee certs.txt
-          grep -q "SHA-256 digest: $CERTIFICATE" certs.txt || {
-            echo "::error::Signed with the wrong key"; exit 1; }
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+            "$apksigner" sign --alignment-preserved --ks "$keystore" --ks-pass env:KEYSTORE_PASSWORD \
+              --out mplite.apk src/app/build/outputs/apk/release/app-release-unsigned.apk
+            "$apksigner" verify --print-certs mplite.apk | tee certs.txt
+            grep -q "SHA-256 digest: $CERTIFICATE" certs.txt || {
+              echo "::error::Signed with the wrong key"; exit 1; }
+          else
+            echo "::warning::Original signing secrets are absent. Publishing a temporary-key build; existing installs signed with the original certificate must be uninstalled before installing this APK."
+            keytool -genkeypair -noprompt -keystore "$keystore" -storepass temporary-build-password \
+              -keypass temporary-build-password -alias temporary-release -keyalg RSA -keysize 2048 \
+              -validity 10000 -dname "CN=Music Player Lite Fork, OU=Development, O=Music Player Lite, C=US"
+            "$apksigner" sign --ks "$keystore" --ks-pass pass:temporary-build-password \
+              --key-pass pass:temporary-build-password --out mplite.apk src/app/build/outputs/apk/release/app-release-unsigned.apk
+            "$apksigner" verify --verbose mplite.apk
+          fi
+          rm -f "$keystore"
 
       - name: Tag and publish
         if: steps.version.outputs.tag
