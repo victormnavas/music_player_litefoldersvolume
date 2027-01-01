@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/folders_title"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/folders_title"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="18sp"
+        android:fontFamily="@font/nunito_sans_semibold" />
+
+    <TextView
+        android:id="@+id/folders_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="@string/folders_empty"
+        android:textColor="@color/colorTextMed"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/folders_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/folders_title"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
+</RelativeLayout>
