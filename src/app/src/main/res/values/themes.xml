@@ -195,6 +195,27 @@
         <item name="colorSecondary">@color/blue_grey_300</item>
     </style>
 
+    <style name="BaseTheme.NeonGreen" parent="BaseTheme">
+        <item name="colorPrimary">@color/neon_green</item>
+        <item name="colorSecondary">@color/neon_green</item>
+    </style>
+
+    <style name="BaseTheme.ElectricViolet" parent="BaseTheme">
+        <item name="colorPrimary">@color/electric_violet</item>
+        <item name="colorSecondary">@color/electric_violet</item>
+    </style>
+
+    <style name="BaseTheme.VividCyan" parent="BaseTheme">
+        <item name="colorPrimary">@color/vivid_cyan</item>
+        <item name="colorSecondary">@color/vivid_cyan</item>
+    </style>
+
+    <style name="AmoledOverlay">
+        <item name="android:colorBackground">@color/amoled_background</item>
+        <item name="android:windowBackground">@color/amoled_background</item>
+        <item name="colorSurface">@color/amoled_background</item>
+    </style>
+
     <style name="BaseTheme.Default" parent="BaseTheme">
         <item name="colorPrimary">@color/windowBackground</item>
         <item name="colorSecondary">@color/windowBackground</item>

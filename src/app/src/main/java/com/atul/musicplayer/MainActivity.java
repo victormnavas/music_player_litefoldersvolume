@@ -2,6 +2,7 @@ package com.atul.musicplayer;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -74,9 +75,15 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        boolean amoledMode = MPPreferences.isAmoledMode(this);
         setTheme(ThemeHelper.getTheme(MPPreferences.getTheme(MainActivity.this)));
+        if (amoledMode) getTheme().applyStyle(R.style.AmoledOverlay, true);
         AppCompatDelegate.setDefaultNightMode(MPPreferences.getThemeMode(MainActivity.this));
         setContentView(R.layout.activity_main);
+        if (amoledMode) {
+            getWindow().getDecorView().setBackgroundColor(Color.BLACK);
+            findViewById(R.id.tabs).setBackgroundColor(Color.BLACK);
+        }
         WindowHelper.applySystemBarInsets(this);
         MPConstants.musicSelectListener = this;
 

@@ -69,6 +69,16 @@ public class MPPreferences {
         return getSharedPref(context).getInt(MPConstants.SETTINGS_THEME_MODE, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
     }
 
+    private static final String SETTINGS_AMOLED_MODE = "shared_pref_amoled_mode";
+
+    public static void storeAmoledMode(Context context, boolean enabled) {
+        getEditor(context).putBoolean(SETTINGS_AMOLED_MODE, enabled).apply();
+    }
+
+    public static boolean isAmoledMode(Context context) {
+        return getSharedPref(context).getBoolean(SETTINGS_AMOLED_MODE, false);
+    }
+
     public static void storeExcludedFolders(Context context, List<String> folders) {
         folders.removeAll(Arrays.asList("", null));
         getEditor(context).putString(MPConstants.SETTINGS_EXCLUDED_FOLDER, String.join(MPConstants.EXCLUDED_FOLDER_SEPARATOR, folders)).apply();

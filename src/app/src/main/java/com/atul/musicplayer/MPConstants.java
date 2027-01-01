@@ -85,7 +85,10 @@ public class MPConstants {
             R.color.deep_orange_300,
             R.color.brown_300,
             R.color.grey_300,
-            R.color.blue_grey_300
+            R.color.blue_grey_300,
+            R.color.neon_green,
+            R.color.electric_violet,
+            R.color.vivid_cyan
     );
     // Up to version 0.17 the resource id was stored, which changes with every library update.
     // These are the ids of 0.17, in the order of ACCENT_LIST.

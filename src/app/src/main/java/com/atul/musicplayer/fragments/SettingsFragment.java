@@ -104,6 +104,7 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         view.findViewById(R.id.night_chip).setOnClickListener(this);
         view.findViewById(R.id.light_chip).setOnClickListener(this);
         view.findViewById(R.id.auto_chip).setOnClickListener(this);
+        view.findViewById(R.id.amoled_chip).setOnClickListener(this);
         view.findViewById(R.id.review_options).setOnClickListener(this);
 
         setUpOptions();
@@ -168,6 +169,13 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
         else if (id == R.id.auto_chip)
             selectTheme(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
 
+        else if (id == R.id.amoled_chip) {
+            MPPreferences.storeAmoledMode(requireActivity().getApplicationContext(), true);
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            MPPreferences.storeThemeMode(requireActivity().getApplicationContext(), AppCompatDelegate.MODE_NIGHT_YES);
+            ThemeHelper.applySettings(getActivity());
+        }
+
         else if (id == R.id.folder_options)
             showFolderSelectionDialog();
 
@@ -202,6 +210,7 @@ public class SettingsFragment extends Fragment implements View.OnClickListener {
     }
 
     private void selectTheme(int theme) {
+        MPPreferences.storeAmoledMode(requireActivity().getApplicationContext(), false);
         AppCompatDelegate.setDefaultNightMode(theme);
         MPPreferences.storeThemeMode(requireActivity().getApplicationContext(), theme);
     }

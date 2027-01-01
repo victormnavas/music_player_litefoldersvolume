@@ -42,6 +42,11 @@
     <color name="grey_300">#AFAEAE</color>
     <color name="blue_grey_300">#90a4ae</color>
 
+    <color name="neon_green">#1ED760</color>
+    <color name="electric_violet">#A855F7</color>
+    <color name="vivid_cyan">#00E5FF</color>
+    <color name="amoled_background">#000000</color>
+
     <color name="windowBackground">#fafafa</color>
     <color name="widgetsColor">#212121</color>
     <color name="systemBarsColor">#bfbfbf</color>
