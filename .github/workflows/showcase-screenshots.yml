@@ -1,0 +1,125 @@
+name: Capture app screenshots
+
+on:
+  push:
+    branches: ['fix/folder-navigation-queue-playback']
+    paths:
+      - 'src/**'
+      - '.github/workflows/showcase-screenshots.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build debug app
+        working-directory: src
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Install emulator test media
+        run: |
+          python3 - <<'PY'
+          import math, os, struct, wave
+          os.makedirs('/tmp/showcase-media/Album A', exist_ok=True)
+          os.makedirs('/tmp/showcase-media/Album B', exist_ok=True)
+          for path, frequency in [
+              ('/tmp/showcase-media/Album A/Folder navigation demo.wav', 440),
+              ('/tmp/showcase-media/Album A/Queue playback demo.wav', 554),
+              ('/tmp/showcase-media/Album B/Volume control demo.wav', 659),
+          ]:
+              rate = 44100
+              with wave.open(path, 'wb') as audio:
+                  audio.setnchannels(1)
+                  audio.setsampwidth(2)
+                  audio.setframerate(rate)
+                  frames = bytearray()
+                  for i in range(rate * 8):
+                      sample = int(5000 * math.sin(2 * math.pi * frequency * i / rate))
+                      frames.extend(struct.pack('<h', sample))
+                  audio.writeframes(frames)
+          PY
+      - name: Run app and capture real screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set -euo pipefail
+            mkdir -p docs/screenshots
+            adb install src/app/build/outputs/apk/debug/app-debug.apk
+            adb shell pm grant com.atul.musicplayer android.permission.READ_MEDIA_AUDIO
+            adb shell mkdir -p "/sdcard/Music/Showcase/Album A" "/sdcard/Music/Showcase/Album B"
+            adb push "/tmp/showcase-media/Album A/." "/sdcard/Music/Showcase/Album A/"
+            adb push "/tmp/showcase-media/Album B/." "/sdcard/Music/Showcase/Album B/"
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Music/Showcase/Album%20A/Folder%20navigation%20demo.wav" >/dev/null
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Music/Showcase/Album%20A/Queue%20playback%20demo.wav" >/dev/null
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Music/Showcase/Album%20B/Volume%20control%20demo.wav" >/dev/null
+            sleep 8
+            adb shell am start -n com.atul.musicplayer/com.atul.musicplayer.MainActivity
+            sleep 10
+            adb exec-out screencap -p > docs/screenshots/01-library-real.png
+            # The fifth-screen layout has five equally sized bottom tabs; folders is tab four.
+            size=$(adb shell wm size | sed -n 's/.*: \\([0-9]*\\)x\\([0-9]*\\).*/\\1 \\2/p' | tr -d '\\r')
+            width=$(echo "$size" | awk '{print $1}')
+            height=$(echo "$size" | awk '{print $2}')
+            adb shell input tap $((width * 7 / 10)) $((height - 190))
+            sleep 5
+            adb exec-out screencap -p > docs/screenshots/02-folders-real.png
+            # Open the first folder's overflow menu and capture its real actions.
+            adb shell input tap $((width - 48 * 3)) 250
+            sleep 2
+            adb exec-out screencap -p > docs/screenshots/03-folder-actions-real.png
+            # Choose Play folder from the visible popup menu.
+            adb shell uiautomator dump /sdcard/window.xml >/dev/null
+            adb pull /sdcard/window.xml /tmp/window.xml >/dev/null
+            python3 - <<'PY'
+            import re, subprocess, xml.etree.ElementTree as ET
+            root=ET.parse('/tmp/window.xml').getroot()
+            for node in root.iter('node'):
+                if node.attrib.get('text','').strip().lower() == 'play folder':
+                    m=re.search(r'\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]',node.attrib.get('bounds',''))
+                    if m:
+                        x1,y1,x2,y2=map(int,m.groups())
+                        subprocess.run(['adb','shell','input','tap',str((x1+x2)//2),str((y1+y2)//2)],check=True)
+                        break
+            else:
+                raise SystemExit('Play folder action was not visible in the real app UI')
+            PY
+            sleep 5
+            adb exec-out screencap -p > docs/screenshots/04-playing-folder-real.png
+            # Open the queue using its actual accessibility label.
+            adb shell uiautomator dump /sdcard/window.xml >/dev/null
+            adb pull /sdcard/window.xml /tmp/window.xml >/dev/null
+            python3 - <<'PY'
+            import re, subprocess, xml.etree.ElementTree as ET
+            root=ET.parse('/tmp/window.xml').getroot()
+            for node in root.iter('node'):
+                if node.attrib.get('content-desc','').strip().lower() == 'show queue':
+                    m=re.search(r'\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]',node.attrib.get('bounds',''))
+                    if m:
+                        x1,y1,x2,y2=map(int,m.groups())
+                        subprocess.run(['adb','shell','input','tap',str((x1+x2)//2),str((y1+y2)//2)],check=True)
+                        break
+            else:
+                raise SystemExit('Queue button was not visible in the real app UI')
+            PY
+            sleep 3
+            adb exec-out screencap -p > docs/screenshots/05-queue-real.png
+      - name: Upload real screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-player-lite-real-screenshots
+          path: docs/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
