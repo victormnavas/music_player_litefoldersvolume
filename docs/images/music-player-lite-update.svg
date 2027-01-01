@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Music Player Lite — actualización de carpetas y cola</title>
+  <desc id="desc">Anuncio de mejoras: navegación por carpetas, reproducción de carpetas completas, cola interactiva y volumen conservado. APK de 1,91 MB.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101b36"/><stop offset=".55" stop-color="#172b55"/><stop offset="1" stop-color="#39266b"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55d6ff"/><stop offset="1" stop-color="#9d7bff"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" rx="44" fill="url(#bg)"/>
+  <circle cx="1320" cy="170" r="240" fill="#7a64ff" opacity=".16" filter="url(#shadow)"/>
+  <circle cx="190" cy="760" r="250" fill="#35c9f5" opacity=".12" filter="url(#shadow)"/>
+  <g opacity=".12" stroke="#fff" fill="none"><path d="M0 690 Q400 430 800 690 T1600 650" stroke-width="2"/><path d="M0 730 Q400 470 800 730 T1600 690" stroke-width="2"/></g>
+  <g transform="translate(120 130)">
+    <rect width="118" height="118" rx="30" fill="url(#accent)"/>
+    <path d="M43 79V38l45-10v42" stroke="#10203e" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="34" cy="82" rx="14" ry="10" fill="#10203e"/><ellipse cx="79" cy="72" rx="14" ry="10" fill="#10203e"/>
+  </g>
+  <text x="275" y="184" fill="#c9d7ff" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="7">ACTUALIZACIÓN DEL FORK</text>
+  <text x="120" y="360" fill="#fff" font-family="Arial,sans-serif" font-size="92" font-weight="800" letter-spacing="1">MUSIC PLAYER LITE</text>
+  <text x="125" y="435" fill="#8fe4ff" font-family="Arial,sans-serif" font-size="43" font-weight="800">MÁS CONTROL. MISMA ESENCIA LIGERA.</text>
+  <g transform="translate(120 530)">
+    <g>
+      <rect width="390" height="160" rx="24" fill="#fff" opacity=".09" stroke="#8fdfff" stroke-opacity=".45"/>
+      <path d="M48 62h54l16 17h72v48H48z" fill="none" stroke="#8fe4ff" stroke-width="8" stroke-linejoin="round"/>
+      <text x="220" y="74" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">CARPETAS</text>
+      <text x="220" y="112" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="19">NAVEGA Y REPRODUCE</text>
+      <text x="220" y="139" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="19">INCLUSO SUBCARPETAS</text>
+    </g>
+    <g transform="translate(420)">
+      <rect width="390" height="160" rx="24" fill="#fff" opacity=".09" stroke="#a997ff" stroke-opacity=".55"/>
+      <path d="M54 48h100M54 80h100M54 112h100" stroke="#b5a4ff" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="39" cy="48" r="7" fill="#b5a4ff"/><circle cx="39" cy="80" r="7" fill="#b5a4ff"/><circle cx="39" cy="112" r="7" fill="#b5a4ff"/>
+      <text x="190" y="74" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">COLA</text>
+      <text x="190" y="112" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="19">TOCA UNA CANCIÓN</text>
+      <text x="190" y="139" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="19">Y EMPIEZA A SONAR</text>
+    </g>
+    <g transform="translate(840)">
+      <rect width="390" height="160" rx="24" fill="#fff" opacity=".09" stroke="#8fdfff" stroke-opacity=".45"/>
+      <path d="M48 88h150" stroke="#8fe4ff" stroke-width="9" stroke-linecap="round"/><circle cx="133" cy="88" r="17" fill="#8fe4ff"/>
+      <text x="220" y="74" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">VOLUMEN</text>
+      <text x="220" y="112" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="19">SE CONSERVA</text>
+      <text x="220" y="139" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="19">COMO LO APROBAMOS</text>
+    </g>
+  </g>
+  <text x="120" y="790" fill="#fff" font-family="Arial,sans-serif" font-size="31" font-weight="700">APK 1,91 MB</text>
+  <text x="350" y="790" fill="#cbd8f7" font-family="Arial,sans-serif" font-size="25">SOLO +4,2 KB FRENTE A LA BASE ANTERIOR (+0,22%)</text>
+  <text x="120" y="840" fill="#9fb5e9" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">NUEVAS FUNCIONES. SIN SACRIFICAR LIGEREZA.</text>
+</svg>

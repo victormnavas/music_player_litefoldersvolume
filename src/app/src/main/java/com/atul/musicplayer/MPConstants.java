@@ -35,6 +35,7 @@ public class MPConstants {
             R.drawable.ic_music_note,
             R.drawable.ic_artist,
             R.drawable.ic_library_music,
+            R.drawable.ic_folder,
             R.drawable.ic_settings,
     };
     public static final String SETTINGS_THEME_0_17 = "shared_pref_theme";

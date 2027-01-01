@@ -260,6 +260,12 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
         initMediaPlayer();
     }
 
+    public void playAtPosition(int position) {
+        if (playerQueue.setCurrentPosition(position)) {
+            initMediaPlayer();
+        }
+    }
+
     public void addMusicQueue(List<Music> musicList) {
         playerQueue.addMusicListToQueue(new ArrayList<>(musicList));
 

@@ -3,11 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/folder_browser"
-        android:title="@string/folder_browser_title"
-        app:showAsAction="always" />
-
-    <item
         android:id="@+id/search"
         android:icon="@drawable/ic_search"
         android:title="@string/search"
