@@ -40,6 +40,7 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
     private final ImageButton musicQueue;
     private final ImageButton sleepTimer;
     private final TextView songName;
+    private final TextView trackCounter;
     private final TextView songAlbum;
     private final TextView currentDuration;
     private final TextView totalDuration;
@@ -65,6 +66,7 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         nextControl = findViewById(R.id.control_next);
         playPauseControl = findViewById(R.id.control_play_pause);
         songName = findViewById(R.id.song_name);
+        trackCounter = findViewById(R.id.track_counter);
         songAlbum = findViewById(R.id.song_album);
         currentDuration = findViewById(R.id.current_duration);
         totalDuration = findViewById(R.id.total_duration);
@@ -136,6 +138,11 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         songName.setText(music.title);
         songAlbum.setText(String.format(Locale.getDefault(), "%s • %s",
                 music.artist, music.album));
+        List<Music> queue = playerQueue.getCurrentQueue();
+        int totalTracks = queue == null ? 1 : queue.size();
+        int trackNumber = queue == null ? 1 : playerQueue.getCurrentPosition() + 1;
+        trackCounter.setText(getContext().getString(
+                R.string.track_number_format, trackNumber, totalTracks));
 
         Glide.with(getContext().getApplicationContext())
                 .load(music.albumArt)
