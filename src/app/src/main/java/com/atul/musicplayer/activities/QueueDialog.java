@@ -21,8 +21,8 @@ import java.util.List;
 public class QueueDialog extends BottomSheetDialog {
 
     public QueueDialog(@NonNull Context context, PlayerManager playerManager) {
-        PlayerQueue queue = playerManager.getPlayerQueue();
         super(context);
+        PlayerQueue queue = playerManager.getPlayerQueue();
         setContentView(R.layout.dialog_queue);
 
         List<Music> musicList = new ArrayList<>(queue.getCurrentQueue());
