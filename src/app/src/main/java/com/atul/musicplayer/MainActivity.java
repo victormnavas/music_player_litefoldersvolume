@@ -364,7 +364,7 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void setUpQueueDialog() {
-        queueDialog = new QueueDialog(MainActivity.this, playerManager.getPlayerQueue());
+        queueDialog = new QueueDialog(MainActivity.this, playerManager);
         queueDialog.setOnDismissListener(v -> {
             if (!this.isDestroyed()) {
                 playerDialog.show();
