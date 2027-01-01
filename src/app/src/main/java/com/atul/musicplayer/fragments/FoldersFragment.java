@@ -80,32 +80,35 @@ public class FoldersFragment extends Fragment {
     }
 
     private void buildFolders(List<Music> songs) {
-        Map<String, List<Music>> directFolders = new LinkedHashMap<>();
+        Map<String, List<Music>> recursiveFolders = new LinkedHashMap<>();
+
+        // Index every folder that directly contains music.
         for (Music music : songs) {
             if (music.absolutePath == null || music.absolutePath.isEmpty()) continue;
             File parent = new File(music.absolutePath).getParentFile();
             if (parent == null) continue;
             String path = parent.getAbsolutePath();
-            if (!directFolders.containsKey(path)) directFolders.put(path, new ArrayList<>());
-            directFolders.get(path).add(music);
+            if (!recursiveFolders.containsKey(path)) recursiveFolders.put(path, new ArrayList<>());
         }
 
-        List<String> paths = new ArrayList<>(directFolders.keySet());
+        // Add each song to its own folder and any indexed ancestor. This avoids
+        // rescanning the complete library once for every folder (O(folders * songs)).
+        for (Music music : songs) {
+            if (music.absolutePath == null || music.absolutePath.isEmpty()) continue;
+            File directory = new File(music.absolutePath).getParentFile();
+            while (directory != null) {
+                List<Music> folderSongs = recursiveFolders.get(directory.getAbsolutePath());
+                if (folderSongs != null) folderSongs.add(music);
+                directory = directory.getParentFile();
+            }
+        }
+
+        List<String> paths = new ArrayList<>(recursiveFolders.keySet());
         Collections.sort(paths, String.CASE_INSENSITIVE_ORDER);
         folders.clear();
 
         for (String path : paths) {
-            String prefix = path.endsWith(File.separator) ? path : path + File.separator;
-            List<Music> recursiveSongs = new ArrayList<>();
-            for (Music music : songs) {
-                if (music.absolutePath == null) continue;
-                File parent = new File(music.absolutePath).getParentFile();
-                if (parent == null) continue;
-                String songFolder = parent.getAbsolutePath();
-                if (songFolder.equals(path) || songFolder.startsWith(prefix)) {
-                    recursiveSongs.add(music);
-                }
-            }
+            List<Music> recursiveSongs = recursiveFolders.get(path);
             Collections.sort(recursiveSongs, Comparator.comparing(
                     music -> music.title == null ? "" : music.title,
                     String.CASE_INSENSITIVE_ORDER));
