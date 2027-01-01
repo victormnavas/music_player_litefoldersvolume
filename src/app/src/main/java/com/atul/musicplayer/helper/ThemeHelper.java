@@ -56,6 +56,9 @@ public class ThemeHelper {
         themes.put(R.color.brown_300, R.style.BaseTheme_Brown300);
         themes.put(R.color.grey_300, R.style.BaseTheme_Grey300);
         themes.put(R.color.blue_grey_300, R.style.BaseTheme_BlueGrey300);
+        themes.put(R.color.neon_green, R.style.BaseTheme_NeonGreen);
+        themes.put(R.color.electric_violet, R.style.BaseTheme_ElectricViolet);
+        themes.put(R.color.vivid_cyan, R.style.BaseTheme_VividCyan);
 
         return themes;
     }
