@@ -25,6 +25,7 @@ import com.atul.musicplayer.adapter.MainPagerAdapter;
 import com.atul.musicplayer.dialogs.SleepTimerDialog;
 import com.atul.musicplayer.dialogs.SleepTimerDisplayDialog;
 import com.atul.musicplayer.helper.MusicLibraryHelper;
+import com.atul.musicplayer.helper.MusicLibraryCache;
 import com.atul.musicplayer.helper.PermissionHelper;
 import com.atul.musicplayer.helper.ThemeHelper;
 import com.atul.musicplayer.helper.WindowHelper;
@@ -132,12 +133,27 @@ public class MainActivity extends AppCompatActivity
     private void fetchMusicList() {
         Context appContext = getApplicationContext();
         MPConstants.IO_EXECUTOR.execute(() -> {
-            List<Music> musicList = MusicLibraryHelper.fetchMusicLibrary(appContext);
-            runOnUiThread(() -> {
-                if (isDestroyed()) return;
-                viewModel.setSongsList(musicList);
-                viewModel.parseFolderList(musicList);
-            });
+            // Render the last known library first; this avoids an empty/loading pause on every launch.
+            List<Music> cached = MusicLibraryCache.read(appContext);
+            if (cached != null) {
+                runOnUiThread(() -> {
+                    if (isDestroyed()) return;
+                    viewModel.setSongsList(cached);
+                    viewModel.parseFolderList(cached);
+                });
+            }
+
+            // MediaStore remains authoritative. Refresh in the background and replace the
+            // snapshot only when its contents have actually changed.
+            List<Music> latest = MusicLibraryHelper.fetchMusicLibrary(appContext);
+            MusicLibraryCache.write(appContext, latest);
+            if (!MusicLibraryCache.sameLibrary(cached, latest)) {
+                runOnUiThread(() -> {
+                    if (isDestroyed()) return;
+                    viewModel.setSongsList(latest);
+                    viewModel.parseFolderList(latest);
+                });
+            }
         });
     }
 
