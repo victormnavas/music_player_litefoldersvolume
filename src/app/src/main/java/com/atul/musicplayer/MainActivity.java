@@ -376,7 +376,7 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void setUpQueueDialogHeadless() {
-        queueDialog = new QueueDialog(MainActivity.this, playerManager.getPlayerQueue());
+        queueDialog = new QueueDialog(MainActivity.this, playerManager);
         queueDialog.show();
     }
 
