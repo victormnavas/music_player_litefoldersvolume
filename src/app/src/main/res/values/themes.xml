@@ -210,7 +210,7 @@
         <item name="colorSecondary">@color/vivid_cyan</item>
     </style>
 
-    <style name="ThemeOverlay.Amoled">
+    <style name="AmoledOverlay">
         <item name="android:colorBackground">@color/amoled_background</item>
         <item name="android:windowBackground">@color/amoled_background</item>
         <item name="colorSurface">@color/amoled_background</item>
