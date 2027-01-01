@@ -158,6 +158,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin fix/folder-navigation-queue-playback
+          git rebase origin/fix/folder-navigation-queue-playback
           git add docs/screenshots/*.png
           git commit -m "Add real Android app screenshots for v0.19"
           git push origin HEAD:fix/folder-navigation-queue-playback
